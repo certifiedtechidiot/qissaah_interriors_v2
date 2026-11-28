@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cypress">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qissaah Interior | Bespoke Architecture &amp; Modern Living</title>
+  <meta name="description" content="Qissaah Interior creates bespoke luxury interiors and handcrafted solid timber, stone, and boucle furniture for modern residential spaces.">
+  <meta property="og:title" content="Qissaah Interior | Design for Modern Living">
+  <meta property="og:description" content="Thoughtfully crafted furniture and interior solutions for calm, enduring spaces.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./assets/images/hero-living.jpg">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      var valid = ['cypress', 'espresso', 'nocturnal', 'midnight'];
+      var theme = 'cypress';
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var q = params.get('theme');
+        if (q && valid.indexOf(q) !== -1) {
+          theme = q;
+        } else {
+          var saved = window.localStorage.getItem('qissaah_theme');
+          if (saved && valid.indexOf(saved) !== -1) theme = saved;
+        }
+      } catch (e) {}
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Top Concept Preview Bar -->
+  <div class="preview-bar" id="theme-preview-bar" role="region" aria-label="Theme concept preview">
+    <div class="preview-bar__inner">
+      <span class="preview-bar__label">Theme Preview</span>
+
+      <div class="preview-bar__themes" role="group" aria-label="Select luxury theme">
+        <button class="theme-btn" type="button" data-theme-option="cypress" aria-pressed="true">
+          <span class="swatch-dots" aria-hidden="true">
+            <span class="swatch-dot swatch-dot--cypress-1"></span>
+            <span class="swatch-dot swatch-dot--cypress-2"></span>
+            <span class="swatch-dot swatch-dot--cypress-3"></span>
+          </span>
+          <span>Cypress</span>
+        </button>
+
+        <button class="theme-btn" type="button" data-theme-option="espresso" aria-pressed="false">
+          <span class="swatch-dots" aria-hidden="true">
+            <span class="swatch-dot swatch-dot--espresso-1"></span>
+            <span class="swatch-dot swatch-dot--espresso-2"></span>
+            <span class="swatch-dot swatch-dot--espresso-3"></span>
+          </span>
+          <span>Espresso</span>
+        </button>
+
+        <button class="theme-btn" type="button" data-theme-option="nocturnal" aria-pressed="false">
+          <span class="swatch-dots" aria-hidden="true">
+            <span class="swatch-dot swatch-dot--nocturnal-1"></span>
+            <span class="swatch-dot swatch-dot--nocturnal-2"></span>
+            <span class="swatch-dot swatch-dot--nocturnal-3"></span>
+          </span>
+          <span>Nocturnal</span>
+        </button>
+
+        <button class="theme-btn" type="button" data-theme-option="midnight" aria-pressed="false">
+          <span class="swatch-dots" aria-hidden="true">
+            <span class="swatch-dot swatch-dot--midnight-1"></span>
+            <span class="swatch-dot swatch-dot--midnight-2"></span>
+            <span class="swatch-dot swatch-dot--midnight-3"></span>
+          </span>
+          <span>Midnight</span>
+        </button>
+      </div>
+
+      <button class="preview-bar__hide" type="button" id="hide-preview-btn" aria-label="Hide theme preview bar">
+        <span class="preview-bar__hide-label">Hide</span>
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+  </div>
+
+  <button class="themes-pill" type="button" id="restore-preview-btn" aria-label="Show theme preview bar" hidden>Themes ✦</button>
+
+  <header class="site-header" id="site-header">
+    <nav class="container nav-bar" aria-label="Primary navigation">
+      <a class="wordmark" href="#top" aria-label="Qissaah Interior home">Qissaah Interior</a>
+
+      <ul class="nav-links">
+        <li><a class="nav-link" href="#collections" aria-current="page">Collections</a></li>
+        <li><a class="nav-link" href="#spaces">Spaces</a></li>
+        <li><a class="nav-link" href="#about">About</a></li>
+        <li><a class="nav-link" href="#approach">Journal</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" id="open-search-btn" aria-label="Search collections and rooms">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn" type="button" id="open-bag-btn" aria-label="Open saved inquiry list">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+          </svg>
+          <span class="bag-count" id="bag-count" hidden>0</span>
+        </button>
+
+        <button class="btn-nav-outline" type="button" data-open-consultation>Book a Consultation</button>
+
+        <button class="menu-toggle" type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <line class="line-top" x1="4" y1="7" x2="20" y2="7"/>
+            <line class="line-mid" x1="4" y1="12" x2="20" y2="12"/>
+            <line class="line-bot" x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-menu" id="mobile-drawer" hidden>
+    <ul class="mobile-menu__list">
+      <li><a class="mobile-menu__link" href="#collections">Collections</a></li>
+      <li><a class="mobile-menu__link" href="#spaces">Spaces</a></li>
+      <li><a class="mobile-menu__link" href="#about">About</a></li>
+      <li><a class="mobile-menu__link" href="#approach">Journal</a></li>
+      <li><a class="mobile-menu__link" href="#contact">Contact</a></li>
+    </ul>
+    <button class="btn-outline-action button-md" type="button" data-open-consultation>
+      <span>Book a Consultation</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+      </svg>
+    </button>
+  </div>
+
+  <main id="main-content">
+    <!-- Section 1: Hero Showcase -->
+    <section class="hero" id="top" aria-label="Featured interior residence">
+      <div class="hero__media" data-slot="hero" data-alt="Sunlit luxury living room with curved boucle sofa and walnut plinth table">
+        <img class="hero__slide is-active" data-hero-slide="0" src="./assets/images/hero-living.jpg" width="1376" height="768" alt="Architectural living room featuring curved cream boucle sofa, walnut plinth coffee table, and travertine fireplace overlooking sunlit trees" fetchpriority="high">
+        <img class="hero__slide" data-hero-slide="1" src="./assets/images/intro-dining.jpg" width="1200" height="896" alt="Warm architectural dining room with solid oak pedestal table, curved upholstered dining chairs, and limestone pendant" loading="lazy">
+        <img class="hero__slide" data-hero-slide="2" src="./assets/images/story-lounge.jpg" width="1200" height="896" alt="Quiet architectural reading corner with cream linen chaise lounge and travertine side table beside tall forest windows" loading="lazy">
+      </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="eyebrow eyebrow--hero">Bespoke Interiors</p>
+          <h1 class="heading-1 hero__title">Design for<br><span class="hero__title-italic">Modern Living</span></h1>
+          <p class="body-3 hero__subtitle">Thoughtfully crafted furniture and interiors shaped for calm, serene everyday living.</p>
+          <div class="hero__actions">
+            <a class="btn-hero-primary button-sm" href="#collections">
+              <span>Explore Collections</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+            <button class="btn-ghost-hero" type="button" id="open-philosophy-btn">
+              <span class="play-ring" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="8,5 19,12 8,19"/>
+                </svg>
+              </span>
+              <span>Our Philosophy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero__bottom">
+          <div class="hero-pager" role="tablist" aria-label="Featured residence scenes">
+            <button class="hero-pager__btn" type="button" role="tab" aria-selected="true" data-slide-target="0">01</button>
+            <button class="hero-pager__btn" type="button" role="tab" aria-selected="false" data-slide-target="1">02</button>
+            <button class="hero-pager__btn" type="button" role="tab" aria-selected="false" data-slide-target="2">03</button>
+            <div class="hero-pager__track" aria-hidden="true">
+              <span class="hero-pager__fill" id="hero-progress-fill"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Asymmetric 2-Column Editorial Spread -->
+    <section class="intro-section" id="approach" aria-labelledby="approach-heading">
+      <div class="container intro-grid">
+        <div class="intro-copy" data-reveal style="--i: 0;">
+          <p class="eyebrow">01 — Our Approach</p>
+          <h2 class="heading-2 intro-copy__title" id="approach-heading">Spaces that Inspire a Calmer, Richer Life</h2>
+          <p class="intro-copy__body">We design contemporary furniture and bespoke interiors that unite comfort, honest joinery, and the quiet clarity of natural living.</p>
+
+          <div class="intro-pillars">
+            <a class="intro-pillar" href="#collections" data-filter-jump="Dining">
+              <span class="intro-pillar__num num">01</span>
+              <div class="intro-pillar__text">
+                <h3 class="intro-pillar__title">Crafted for Quality</h3>
+                <p class="intro-pillar__desc">Solid timber, honed stone, and enduring proportions.</p>
+              </div>
+              <span class="intro-pillar__arrow" aria-hidden="true">→</span>
+            </a>
+
+            <a class="intro-pillar" href="#collections" data-filter-jump="Seating">
+              <span class="intro-pillar__num num">02</span>
+              <div class="intro-pillar__text">
+                <h3 class="intro-pillar__title">Designed for Real Life</h3>
+                <p class="intro-pillar__desc">Tactile rooms tailored for everyday comfort.</p>
+              </div>
+              <span class="intro-pillar__arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <a class="text-action" href="#about">
+            <span>Discover Our Approach</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+
+        <figure class="intro-feature-photo" data-slot="approach-main" data-alt="Architectural dining room with oak table and dome pendant" data-reveal style="--i: 1; margin: 0;">
+          <img src="./assets/images/intro-dining.jpg" width="1200" height="896" alt="Warm oak dining table surrounded by cream boucle chairs under a limestone dome pendant" loading="lazy">
+          <figcaption class="intro-feature-photo__caption" data-keep>Solid Walnut &amp; Honed Limestone</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section 3: Architectural Ledger Band -->
+    <section class="proof-section" aria-label="Studio benchmarks">
+      <div class="container">
+        <div class="proof-strip" data-reveal>
+          <div class="proof-item">
+            <span class="proof-item__value num" data-client-metric="homes">10K+</span>
+            <span class="proof-item__label">Homes Designed</span>
+          </div>
+
+          <div class="proof-item">
+            <span class="proof-item__value num" data-client-metric="cities">75+</span>
+            <span class="proof-item__label">Cities Served</span>
+          </div>
+
+          <div class="proof-item">
+            <span class="proof-item__value num" data-client-metric="satisfaction">98%</span>
+            <span class="proof-item__label">Client Satisfaction</span>
+          </div>
+
+          <div class="proof-item">
+            <span class="proof-item__value num" data-client-metric="years">12+</span>
+            <span class="proof-item__label">Years of Craft</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Explore by Space (Borderless Gallery Cards) -->
+    <section class="spaces-section" id="spaces" aria-labelledby="spaces-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">02 — Spaces</p>
+            <h2 class="heading-2 section-head__title" id="spaces-heading">Find Your Perfect Space</h2>
+          </div>
+          <div class="section-head__aside">
+            <p class="section-head__copy">From quiet corners to open living, explore curated furniture and interior solutions for every room.</p>
+            <a class="text-action" href="#collections" data-filter-jump="All">
+              <span>View All Spaces</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="spaces-grid">
+          <a class="space-card" href="#collections" data-space-card="Living Room" data-filter-jump="Seating" data-reveal style="--i: 0;">
+            <figure class="space-card__media" data-slot="space-living" data-alt="Sunlit minimalist living room with cream sofa" style="margin: 0;">
+              <img src="./assets/images/space-living.jpg" width="1200" height="900" alt="Minimalist sunlit living room with linen sofas, wood ceiling, and warm stone pillars" loading="lazy">
+            </figure>
+            <div class="space-card__body">
+              <div class="space-card__head">
+                <h3 class="space-card__title">Living Room</h3>
+                <span class="space-card__arrow" aria-hidden="true">→</span>
+              </div>
+              <p class="space-card__tagline">Relaxed. Refined. Yours.</p>
+            </div>
+          </a>
+
+          <a class="space-card space-card--stagger" href="#collections" data-space-card="Dining Room" data-filter-jump="Dining" data-reveal style="--i: 1;">
+            <figure class="space-card__media" data-slot="space-dining" data-alt="Architectural dining room with oak table and armchairs" style="margin: 0;">
+              <img src="./assets/images/space-dining.jpg" width="1200" height="900" alt="Warm architectural dining room with sculptural oak table and cream upholstered chairs" loading="lazy">
+            </figure>
+            <div class="space-card__body">
+              <div class="space-card__head">
+                <h3 class="space-card__title">Dining Room</h3>
+                <span class="space-card__arrow" aria-hidden="true">→</span>
+              </div>
+              <p class="space-card__tagline">Gather in Style.</p>
+            </div>
+          </a>
+
+          <a class="space-card" href="#collections" data-space-card="Bedroom" data-filter-jump="Bedroom" data-reveal style="--i: 2;">
+            <figure class="space-card__media" data-slot="space-bedroom" data-alt="Serene timber panelled luxury bedroom" style="margin: 0;">
+              <img src="./assets/images/space-bedroom.jpg" width="1200" height="900" alt="Serene modernist bedroom with walnut headboard panelling and warm sunlit linen bedding" loading="lazy">
+            </figure>
+            <div class="space-card__body">
+              <div class="space-card__head">
+                <h3 class="space-card__title">Bedroom</h3>
+                <span class="space-card__arrow" aria-hidden="true">→</span>
+              </div>
+              <p class="space-card__tagline">Rest Beautifully.</p>
+            </div>
+          </a>
+
+          <a class="space-card space-card--stagger" href="#collections" data-space-card="Home Office" data-filter-jump="Lighting" data-reveal style="--i: 3;">
+            <figure class="space-card__media" data-slot="space-office" data-alt="Bespoke architectural home office study" style="margin: 0;">
+              <img src="./assets/images/space-office.jpg" width="1280" height="853" alt="Architectural timber library and private study with floor to ceiling oak shelving" loading="lazy">
+            </figure>
+            <div class="space-card__body">
+              <div class="space-card__head">
+                <h3 class="space-card__title">Home Office</h3>
+                <span class="space-card__arrow" aria-hidden="true">→</span>
+              </div>
+              <p class="space-card__tagline">Work Inspired.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Brand Story Split -->
+    <section class="story-section" id="about" aria-labelledby="story-heading">
+      <div class="container story-grid">
+        <figure class="story-media" data-slot="story-lounge" data-alt="Quiet reading corner beside sunlit glass windows" data-reveal style="--i: 0; margin: 0;">
+          <img id="story-image" src="./assets/images/story-lounge.jpg" width="1200" height="896" alt="Quiet architectural reading lounge with cream linen daybed and travertine side table beside forest windows" loading="lazy">
+        </figure>
+
+        <div class="story-copy" data-reveal style="--i: 1;">
+          <p class="eyebrow eyebrow--light">03 — The Studio</p>
+          <h2 class="heading-2 story-copy__title" id="story-heading">Qissaah Interior</h2>
+          <p class="story-copy__lead" id="chapter-lead">More Than Furniture, A Way of Living</p>
+          <p class="story-copy__body" id="chapter-body">Qissaah Interior was founded on a simple conviction that well designed spaces bring calm, warmth, and connection to everyday life. We collaborate with skilled artisans and architects to craft quiet heirloom pieces.</p>
+
+          <a class="text-action text-action--on-dark story-copy__link" href="#materials">
+            <span>Our Story</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </a>
+
+          <div class="story-chapters" role="tablist" aria-label="Studio chapters">
+            <button class="chapter-btn" type="button" role="tab" aria-selected="true" data-chapter="design">Design</button>
+            <button class="chapter-btn" type="button" role="tab" aria-selected="false" data-chapter="materials">Materials</button>
+            <button class="chapter-btn" type="button" role="tab" aria-selected="false" data-chapter="sustainability">Sustainability</button>
+            <button class="chapter-btn" type="button" role="tab" aria-selected="false" data-chapter="craftsmanship">Craftsmanship</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Monumental Editorial Quote Band -->
+    <section class="tagline-section" aria-label="Studio manifesto">
+      <div class="container">
+        <div class="tagline-reveal" data-reveal>
+          <span class="tagline-rule" aria-hidden="true"></span>
+          <p class="eyebrow">Our Philosophy</p>
+          <h2 class="tagline-reveal__text" id="tagline-reveal-text">Every room holds a quiet story shaped in honest timber, natural stone, and sunlit air.</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Curated Pieces Gallery Catalog -->
+    <section class="curated-section" id="collections" aria-labelledby="curated-heading">
+      <div class="container">
+        <div class="curated-head" data-reveal>
+          <div>
+            <p class="eyebrow">04 — The Collection</p>
+            <h2 class="heading-2 section-head__title" id="curated-heading">Curated for Inspired Living</h2>
+          </div>
+
+          <div class="curated-head__controls">
+            <a class="text-action" href="#collections" data-filter-jump="All">
+              <span>Shop All Products</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+
+            <div class="filter-pills" role="group" aria-label="Filter collection by category">
+              <button class="filter-pill" type="button" aria-pressed="true" data-filter="All">All</button>
+              <button class="filter-pill" type="button" aria-pressed="false" data-filter="Seating">Seating</button>
+              <button class="filter-pill" type="button" aria-pressed="false" data-filter="Dining">Dining</button>
+              <button class="filter-pill" type="button" aria-pressed="false" data-filter="Bedroom">Bedroom</button>
+              <button class="filter-pill" type="button" aria-pressed="false" data-filter="Lighting">Lighting</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="products-grid" id="products-grid">
+          <article class="product-card" data-category="Seating" data-product-id="solis-sofa" data-reveal style="--i: 0;">
+            <figure class="product-card__media" data-slot="prod-solis" data-alt="The Solis Sofa in natural cream linen" style="margin: 0;">
+              <img src="./assets/images/prod-solis-sofa.jpg" width="1024" height="1024" alt="The Solis Sofa upholstered in natural cream linen in a sunlit room" loading="lazy">
+              <button class="product-card__quickview" type="button" data-keep data-quickview="solis-sofa">Quick View</button>
+            </figure>
+            <div class="product-card__body">
+              <h3 class="product-card__title">The Solis Sofa</h3>
+              <p class="product-card__price num">From $3,400</p>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="Dining" data-product-id="lumi-table" data-reveal style="--i: 1;">
+            <figure class="product-card__media" data-slot="prod-lume" data-alt="Lumi Dining Table in smoked walnut" style="margin: 0;">
+              <img src="./assets/images/prod-lume-table.jpg" width="1024" height="1024" alt="Lumi Dining Table crafted from solid smoked dark oak with architectural fluted base" loading="lazy">
+              <button class="product-card__quickview" type="button" data-keep data-quickview="lumi-table">Quick View</button>
+            </figure>
+            <div class="product-card__body">
+              <h3 class="product-card__title">Lumi Dining Table</h3>
+              <p class="product-card__price num">From $2,850</p>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="Seating" data-product-id="tova-chair" data-reveal style="--i: 2;">
+            <figure class="product-card__media" data-slot="prod-terra" data-alt="Tova Lounge Chair in saddle cognac velvet" style="margin: 0;">
+              <img src="./assets/images/prod-terra-chair.jpg" width="1024" height="1024" alt="Tova Lounge Chair upholstered in warm cognac wool velvet" loading="lazy">
+              <button class="product-card__quickview" type="button" data-keep data-quickview="tova-chair">Quick View</button>
+            </figure>
+            <div class="product-card__body">
+              <h3 class="product-card__title">Tova Lounge Chair</h3>
+              <p class="product-card__price num">From $1,250</p>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="Bedroom" data-product-id="aurelia-bed" data-reveal style="--i: 3;">
+            <figure class="product-card__media" data-slot="prod-aurelia" data-alt="Aurelia Bed in draped ivory linen" style="margin: 0;">
+              <img src="./assets/images/prod-aurelia-bed.jpg" width="1200" height="900" alt="Aurelia Bed crafted in solid warm timber with draped ivory linen" loading="lazy">
+              <button class="product-card__quickview" type="button" data-keep data-quickview="aurelia-bed">Quick View</button>
+            </figure>
+            <div class="product-card__body">
+              <h3 class="product-card__title">Aurelia Bed</h3>
+              <p class="product-card__price num">From $3,100</p>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="Dining" data-product-id="sora-cabinet" data-reveal style="--i: 4;">
+            <figure class="product-card__media" data-slot="prod-nora" data-alt="Sora Cabinet in solid walnut with stoneware vessels" style="margin: 0;">
+              <img src="./assets/images/prod-nora-sideboard.jpg" width="960" height="960" alt="Sora architectural walnut shelving cabinet holding ceramic stoneware vessels" loading="lazy">
+              <button class="product-card__quickview" type="button" data-keep data-quickview="sora-cabinet">Quick View</button>
+            </figure>
+            <div class="product-card__body">
+              <h3 class="product-card__title">Sora Cabinet</h3>
+              <p class="product-card__price num">From $2,400</p>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="Lighting" data-product-id="vela-lamp" data-reveal style="--i: 5;">
+            <figure class="product-card__media" data-slot="prod-vale" data-alt="Vela Table Lamp in brushed bronze" style="margin: 0;">
+              <img src="./assets/images/prod-vale-lamp.jpg" width="1024" height="1024" alt="Vela Table Lamp with minimalist brushed bronze dome shade beside neutral drapery" loading="lazy">
+              <button class="product-card__quickview" type="button" data-keep data-quickview="vela-lamp">Quick View</button>
+            </figure>
+            <div class="product-card__body">
+              <h3 class="product-card__title">Vela Table Lamp</h3>
+              <p class="product-card__price num">From $480</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Full-Bleed 50/50 Architectural Consultation Split -->
+    <section class="palette-banner" id="materials" aria-labelledby="palette-heading">
+      <div class="palette-split">
+        <div class="palette-copy" data-reveal style="--i: 0;">
+          <p class="eyebrow">Private Consultation</p>
+          <h2 class="heading-2 palette-title" id="palette-heading">Bring Quiet Craftsmanship Into Your Space</h2>
+          <p class="palette-desc">Work directly with our architectural studio on tailored spatial planning, bespoke joinery, and curated natural finishes.</p>
+          <div class="palette-actions">
+            <button class="btn-terracotta button-md" type="button" data-open-consultation>
+              <span>Book a Consultation</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </button>
+            <button class="text-action palette-text-link" type="button" data-open-consultation="samples">
+              <span>Order Material Samples</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <figure class="palette-media" data-slot="consultation-split" data-alt="Close up of sculpted solid walnut wood grain and architectural joinery" style="margin: 0;">
+          <img src="./assets/images/craft-joinery.jpg" width="960" height="960" alt="Close up of sculpted solid walnut timber grain and bespoke architectural joinery" loading="lazy">
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="footer-brand__name" href="#top">Qissaah Interior</a>
+          <p class="footer-brand__tagline">Interiors for a calmer everyday.</p>
+          <div class="social-row">
+            <a class="social-link" href="#contact" aria-label="Qissaah Interior on Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="3" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8"/>
+              </svg>
+            </a>
+            <a class="social-link" href="#contact" aria-label="Qissaah Interior on Pinterest">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/><path d="M9.5 19.5c.8-2.8 1.5-5.6 1.9-7.4-.5-.9-.6-2.3.1-3.3.8-1 2.4-.9 2.9.2.6 1.2-.2 3.1-.7 4.4-.5 1.3.7 2.4 2 2 1.8-.5 2.8-2.7 2.5-4.9-.4-2.5-2.7-4.3-5.6-4.1-3.4.2-5.5 2.8-5.1 5.8.2 1.2.8 2 1.3 2.5"/>
+              </svg>
+            </a>
+            <a class="social-link" href="#contact" aria-label="Qissaah Interior Journal">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19v20H6.5a2.5 2.5 0 0 1 0-5H19"/>
+              </svg>
+            </a>
+            <a class="social-link" href="#contact" aria-label="Qissaah Interior Films">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="14" x="3" y="5" rx="3"/><polygon points="10,9 15,12 10,15" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col__heading">Shop</h3>
+          <ul class="footer-list">
+            <li><a href="#collections" data-filter-jump="Seating">Living Room</a></li>
+            <li><a href="#collections" data-filter-jump="Dining">Dining Room</a></li>
+            <li><a href="#collections" data-filter-jump="Bedroom">Bedroom</a></li>
+            <li><a href="#collections" data-filter-jump="Lighting">Home Office</a></li>
+            <li><a href="#collections" data-filter-jump="All">All Products</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__heading">About</h3>
+          <ul class="footer-list">
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="#approach">Craftsmanship</a></li>
+            <li><a href="#about" data-chapter-jump="sustainability">Sustainability</a></li>
+            <li><a href="#about" data-chapter-jump="craftsmanship">Design Process</a></li>
+            <li><a href="#contact" data-open-consultation>Studio Appointments</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__heading">Support</h3>
+          <ul class="footer-list">
+            <li><a href="#contact" data-open-consultation>Contact Studio</a></li>
+            <li><a href="#collections">Lead Times</a></li>
+            <li><a href="#collections">Care Guide</a></li>
+            <li><a href="#materials" data-open-consultation="samples">Material Samples</a></li>
+            <li><a href="#contact" data-open-consultation>Trade Program</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col__heading">Join Our Newsletter</h3>
+          <p class="newsletter-copy">Be the first to know about new collections, architectural lookbooks, and studio notes.</p>
+          <form class="newsletter-form" id="newsletter-form" data-endpoint="" novalidate>
+            <label class="visually-hidden" for="newsletter-email">Email address</label>
+            <div class="newsletter-row">
+              <input class="newsletter-input" id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required>
+              <button class="newsletter-submit" type="submit" aria-label="Subscribe to newsletter">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+            <p class="form-help" id="newsletter-help" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Qissaah Interior. Architectural Furniture and Spaces.</p>
+        <div class="footer-legal">
+          <button type="button" data-open-legal="privacy">Privacy Policy</button>
+          <button type="button" data-open-legal="terms">Terms of Service</button>
+          <button type="button" data-open-legal="cookies">Cookie Settings</button>
+        </div>
+      </div>
+      <p class="footer-credits" data-credits>Photographs: <a href="https://commons.wikimedia.org/wiki/File:1_Hotel_Miami_Beach_May_2015_(41).jpg" target="_blank" rel="noopener">Clairecato321</a>, <a href="https://commons.wikimedia.org/wiki/File:Croix_villa_cavrois_chambre_parents_fused.jpg" target="_blank" rel="noopener">Velvet</a>, <a href="https://commons.wikimedia.org/wiki/File:Glass_door_of_the_library_at_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg" target="_blank" rel="noopener">Basile Morin</a>, <a href="https://commons.wikimedia.org/wiki/File:Lamp_with_a_lampshade_illuminated_by_sunlight.jpg" target="_blank" rel="noopener">LoMit</a> (CC BY-SA 4.0, Wikimedia Commons).</p>
+    </div>
+  </footer>
+
+  <!-- Interactive Consultation Modal -->
+  <div class="modal-backdrop" id="consultation-modal" role="dialog" aria-modal="true" aria-labelledby="consultation-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h2 class="heading-3" id="consultation-title">Book a Consultation</h2>
+          <p class="body-6 modal-subtitle">Share your project scope and our design studio will prepare a tailored brief.</p>
+        </div>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close consultation dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="consultation-form" data-endpoint="" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="consult-name">Full name</label>
+          <input class="field-input" id="consult-name" name="name" type="text" autocomplete="name" required placeholder="Aarav Mehta">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="consult-email">Email address</label>
+          <input class="field-input" id="consult-email" name="email" type="email" autocomplete="email" required placeholder="name@example.com">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="consult-space">Primary space</label>
+          <select class="field-input" id="consult-space" name="space">
+            <option value="Full Residence">Full Residence Architecture</option>
+            <option value="Living Room">Living Room &amp; Seating</option>
+            <option value="Dining Room">Dining Room &amp; Joinery</option>
+            <option value="Bedroom">Primary Bedroom Suite</option>
+            <option value="Home Office">Private Study &amp; Office</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="consult-notes">Project vision and saved pieces</label>
+          <textarea class="field-input field-textarea" id="consult-notes" name="notes" placeholder="Dimensions, preferred timber or stone palette, and timeline."></textarea>
+        </div>
+        <button class="btn-outline-action button-sm btn-full" type="submit">
+          <span>Request Studio Session</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        </button>
+        <p class="form-help form-help--light" id="consult-help" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Product Quick View Modal -->
+  <div class="modal-backdrop" id="quickview-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h2 class="heading-3" id="qv-title">Piece Details</h2>
+          <p class="body-6 modal-muted" id="qv-category"></p>
+        </div>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close piece inspection">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <figure class="quickview-media">
+        <img id="qv-img" src="./assets/images/prod-solis-sofa.jpg" width="1024" height="1024" alt="">
+      </figure>
+      <div class="quickview-meta">
+        <span class="title-3" id="qv-price"></span>
+        <span class="caption-2 modal-muted" id="qv-leadtime"></span>
+      </div>
+      <p class="body-6 modal-muted" id="qv-desc"></p>
+      <div class="quickview-specs">
+        <div>
+          <span class="spec-label">Materials</span>
+          <span class="spec-value" id="qv-materials"></span>
+        </div>
+        <div>
+          <span class="spec-label">Dimensions</span>
+          <span class="spec-value" id="qv-dimensions"></span>
+        </div>
+      </div>
+      <button class="btn-outline-action button-sm btn-full" type="button" id="qv-save-btn">
+        <span>Add to Inquiry List</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Saved Inquiry Bag Modal -->
+  <div class="modal-backdrop" id="bag-modal" role="dialog" aria-modal="true" aria-labelledby="bag-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 class="heading-3" id="bag-title">Saved Inquiry Pieces</h2>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close saved list">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="bag-contents"></div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="modal-backdrop" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 class="heading-3" id="search-title">Search Qissaah Studio</h2>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <label class="visually-hidden" for="studio-search-input">Search pieces or spaces</label>
+      <input class="field-input" id="studio-search-input" type="search" placeholder="Search sofa, walnut, bedroom, lamp...">
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Philosophy / Legal / Cookie Info Modal -->
+  <div class="modal-backdrop" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 class="heading-3" id="info-modal-title">Our Philosophy</h2>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close information dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="info-modal-body" class="body-6 modal-copy"></div>
+    </div>
+  </div>
+
+  <script src="./scripts/main.js" defer></script>
+  <script>
+    window.hallmarkSlots = (m) => {
+      for (const [k, v] of Object.entries(m)) {
+        const s = document.querySelector(`[data-slot="${k}"]`);
+        if (!s) continue;
+        const im = new Image();
+        im.src = typeof v === 'string' ? v : v.src;
+        im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || '';
+        s.querySelectorAll(':scope > img').forEach((o) => o.remove());
+        s.prepend(im);
+      }
+    };
+    document.querySelectorAll('[data-slot] img').forEach((i) => {
+      if (i.complete && !i.naturalWidth) i.remove();
+      else i.addEventListener('error', () => i.remove(), { once: true });
+    });
+  </script>
+</body>
+</html>
