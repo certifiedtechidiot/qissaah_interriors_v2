@@ -26,8 +26,9 @@
   --card-shadow-hover: none;
 
   --scrim-top: linear-gradient(180deg, rgba(14, 18, 15, 0.65) 0%, transparent 100%);
-  --scrim-hero-desktop: linear-gradient(90deg, rgba(14, 18, 15, 0.74) 0%, rgba(14, 18, 15, 0.36) 40%, transparent 68%);
-  --scrim-hero-mobile: linear-gradient(180deg, rgba(14, 18, 15, 0.58) 0%, rgba(14, 18, 15, 0.38) 50%, rgba(14, 18, 15, 0.74) 100%);
+  --scrim-hero-desktop: linear-gradient(90deg, rgba(14, 18, 15, 0.86) 0%, rgba(14, 18, 15, 0.74) 32%, rgba(14, 18, 15, 0.42) 52%, transparent 72%);
+  --scrim-hero-mobile: linear-gradient(180deg, rgba(14, 18, 15, 0.64) 0%, rgba(14, 18, 15, 0.68) 38%, rgba(14, 18, 15, 0.82) 66%, rgba(14, 18, 15, 0.90) 100%);
+  --hero-text-shadow: 0 2px 18px rgba(14, 18, 15, 0.55);
 
   --radius-btn: 2px;
   --radius-card: 2px;
@@ -40,7 +41,7 @@
 
   /* 2. WCAG Companion & Theme-Specific UI Tokens */
   --accent-text: #964C2A;
-  --accent-on-dark: #D88B66;
+  --accent-on-dark: #E6AA8C;
   --text-on-accent: #FFFFFF;
   --text-on-accent-hover: #FFFFFF;
 
@@ -61,7 +62,10 @@
   --caption-bg: rgba(244, 241, 234, 0.92);
   --eyebrow-tracking: 0.2em;
 
-  --newsletter-border: rgba(244, 241, 234, 0.3);
+  --border-input: rgba(30, 40, 33, 0.56);
+  --newsletter-border: rgba(244, 241, 234, 0.46);
+  --swatch-ring: rgba(30, 40, 33, 0.62);
+  --swatch-ring-active: rgba(244, 241, 234, 0.68);
   --color-error: #B8422B;
   --color-error-on-dark: #F4A698;
   --modal-backdrop: rgba(14, 18, 15, 0.64);
@@ -248,7 +252,10 @@
   --photo-filter: contrast(1.03) saturate(0.92);
   --caption-bg: rgba(248, 246, 242, 0.94);
   --eyebrow-tracking: 0.22em;
-  --newsletter-border: rgba(248, 246, 242, 0.3);
+  --border-input: rgba(34, 28, 24, 0.56);
+  --newsletter-border: rgba(248, 246, 242, 0.46);
+  --swatch-ring: rgba(34, 28, 24, 0.62);
+  --swatch-ring-active: rgba(248, 246, 242, 0.68);
 }
 
 /* ==========================================================================
@@ -309,7 +316,10 @@
   --caption-bg: rgba(17, 17, 16, 0.86);
   --eyebrow-tracking: 0.2em;
 
-  --newsletter-border: rgba(243, 239, 230, 0.36);
+  --border-input: rgba(243, 239, 230, 0.46);
+  --newsletter-border: rgba(243, 239, 230, 0.46);
+  --swatch-ring: rgba(243, 239, 230, 0.56);
+  --swatch-ring-active: rgba(17, 17, 16, 0.85);
   --color-error: #F4A698;
   --modal-backdrop: rgba(5, 5, 4, 0.78);
   --shadow-modal: 0 24px 64px -16px rgba(0, 0, 0, 0.72);
@@ -382,7 +392,10 @@
   --photo-filter: none;
   --caption-bg: rgba(246, 245, 242, 0.92);
   --eyebrow-tracking: 0.2em;
-  --newsletter-border: rgba(246, 245, 242, 0.3);
+  --border-input: rgba(22, 34, 46, 0.56);
+  --newsletter-border: rgba(246, 245, 242, 0.46);
+  --swatch-ring: rgba(22, 34, 46, 0.62);
+  --swatch-ring-active: rgba(246, 245, 242, 0.68);
 }
 
 html[data-preview-hidden="true"] {

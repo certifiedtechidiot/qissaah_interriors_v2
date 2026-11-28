@@ -13,11 +13,11 @@
       var theme = 'cypress';
       try {
         var params = new URLSearchParams(window.location.search);
-        var q = params.get('theme');
+        var q = (params.get('theme') || '').trim().toLowerCase();
         if (q && valid.indexOf(q) !== -1) {
           theme = q;
         } else {
-          var saved = window.localStorage.getItem('qissaah_theme');
+          var saved = (window.localStorage.getItem('qissaah_theme') || '').trim().toLowerCase();
           if (saved && valid.indexOf(saved) !== -1) theme = saved;
         }
       } catch (e) {}

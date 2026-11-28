@@ -112,16 +112,17 @@
   function resolveInitialTheme() {
     try {
       const params = new URLSearchParams(window.location.search);
-      const q = params.get('theme');
+      const q = (params.get('theme') || '').trim().toLowerCase();
       if (q && VALID_THEMES.includes(q)) return q;
-      const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+      const saved = (window.localStorage.getItem(THEME_STORAGE_KEY) || '').trim().toLowerCase();
       if (saved && VALID_THEMES.includes(saved)) return saved;
     } catch (_) {}
     return 'cypress';
   }
 
   function applyTheme(themeName, options = {}) {
-    const next = VALID_THEMES.includes(themeName) ? themeName : 'cypress';
+    const normalized = String(themeName || '').trim().toLowerCase();
+    const next = VALID_THEMES.includes(normalized) ? normalized : 'cypress';
     document.documentElement.dataset.theme = next;
 
     themeButtons.forEach((btn) => {
@@ -247,7 +248,6 @@
   /* 3. Collection Filters */
   const filterBtns = Array.from(document.querySelectorAll('[data-filter]'));
   const productCards = Array.from(document.querySelectorAll('.product-card'));
-  const resetFilterLink = document.getElementById('reset-filter-link');
 
   function applyFilter(cat) {
     filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === cat)));
@@ -260,10 +260,6 @@
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
   });
-
-  if (resetFilterLink) {
-    resetFilterLink.addEventListener('click', () => applyFilter('All'));
-  }
 
   document.querySelectorAll('[data-filter-jump]').forEach((el) => {
     el.addEventListener('click', () => {
@@ -280,6 +276,7 @@
     if (!menuBtn || !mobileDrawer) return;
     const open = typeof force === 'boolean' ? force : menuBtn.getAttribute('aria-expanded') !== 'true';
     menuBtn.setAttribute('aria-expanded', String(open));
+    document.documentElement.dataset.drawerOpen = String(open);
     if (siteHeader) siteHeader.classList.toggle('is-menu-open', open);
     if (open) {
       mobileDrawer.hidden = false;
@@ -303,8 +300,17 @@
   let lastFocused = null;
   const allModals = Array.from(document.querySelectorAll('.modal-backdrop'));
 
+  function getModalFocusables(modal) {
+    return Array.from(
+      modal.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )
+    ).filter((el) => !el.hidden && el.offsetParent !== null);
+  }
+
   function closeAllModals() {
     allModals.forEach((m) => { m.hidden = true; });
+    document.documentElement.dataset.modalOpen = 'false';
     if (lastFocused && typeof lastFocused.focus === 'function') {
       lastFocused.focus();
       lastFocused = null;
@@ -313,9 +319,18 @@
 
   function openModal(modal) {
     if (!modal) return;
-    lastFocused = document.activeElement;
+    const anyOpen = allModals.some((m) => !m.hidden);
+    if (!anyOpen) {
+      const active = document.activeElement;
+      if (active && mobileDrawer && mobileDrawer.contains(active) && menuBtn) {
+        lastFocused = menuBtn;
+      } else {
+        lastFocused = active;
+      }
+    }
     allModals.forEach((m) => { if (m !== modal) m.hidden = true; });
     modal.hidden = false;
+    document.documentElement.dataset.modalOpen = 'true';
     const firstInput = modal.querySelector('input, select, textarea, button:not([data-close-modal])') || modal.querySelector('[data-close-modal]');
     if (firstInput) firstInput.focus();
   }
@@ -333,6 +348,24 @@
     if (e.key === 'Escape') {
       closeAllModals();
       toggleMobileMenu(false);
+      return;
+    }
+    if (e.key === 'Tab') {
+      const activeModal = allModals.find((m) => !m.hidden);
+      if (!activeModal) return;
+      const focusables = getModalFocusables(activeModal);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first || !activeModal.contains(document.activeElement)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (document.activeElement === last || !activeModal.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 
@@ -343,20 +376,36 @@
   const consultNotes = document.getElementById('consult-notes');
   const consultHelp = document.getElementById('consult-help');
 
+  if (consultNotes) {
+    consultNotes.addEventListener('input', () => {
+      consultNotes.dataset.autoPrefilled = 'false';
+    });
+  }
+
+  function syncConsultPrefill(mode) {
+    if (!consultNotes) return;
+    const canOverwrite = !consultNotes.value.trim() || consultNotes.dataset.autoPrefilled === 'true';
+    if (!canOverwrite) return;
+    if (savedIds.size > 0) {
+      const names = [...savedIds].map((id) => PRODUCTS[id]?.name).filter(Boolean).join(', ');
+      consultNotes.value = `Interested in: ${names}.`;
+      consultNotes.dataset.autoPrefilled = 'true';
+    } else if (mode === 'samples') {
+      consultNotes.value = 'Requesting studio material samples (solid walnut, honed travertine, natural linen & boucle swatches).';
+      consultNotes.dataset.autoPrefilled = 'true';
+    } else {
+      consultNotes.value = '';
+      delete consultNotes.dataset.autoPrefilled;
+    }
+  }
+
   document.querySelectorAll('[data-open-consultation]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
       const mode = trigger.dataset.openConsultation;
       if (consultTitle) {
         consultTitle.textContent = mode === 'samples' ? 'Order Material Samples' : 'Book a Consultation';
       }
-      if (consultNotes && !consultNotes.value.trim()) {
-        if (savedIds.size > 0) {
-          const names = [...savedIds].map((id) => PRODUCTS[id]?.name).filter(Boolean).join(', ');
-          consultNotes.value = `Interested in: ${names}.`;
-        } else if (mode === 'samples') {
-          consultNotes.value = 'Requesting studio material samples (solid walnut, honed travertine, natural linen & boucle swatches).';
-        }
-      }
+      syncConsultPrefill(mode);
       openModal(consultModal);
     });
   });
@@ -536,8 +585,8 @@
     const bagConsultBtn = document.getElementById('bag-consult-btn');
     if (bagConsultBtn) {
       bagConsultBtn.addEventListener('click', () => {
-        const names = [...savedIds].map((id) => PRODUCTS[id]?.name).filter(Boolean).join(', ');
-        if (consultNotes) consultNotes.value = `Interested in: ${names}.`;
+        if (consultTitle) consultTitle.textContent = 'Book a Consultation';
+        syncConsultPrefill('consultation');
         openModal(consultModal);
       });
     }
@@ -648,6 +697,12 @@
         if (entry.isIntersecting) {
           entry.target.classList.add('is-in');
           io.unobserve(entry.target);
+          if (entry.target.classList.contains('space-card')) {
+            document.querySelectorAll('.spaces-grid .space-card[data-reveal]').forEach((card) => {
+              card.classList.add('is-in');
+              io.unobserve(card);
+            });
+          }
         }
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });

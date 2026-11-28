@@ -17,11 +17,11 @@
       var theme = 'cypress';
       try {
         var params = new URLSearchParams(window.location.search);
-        var q = params.get('theme');
+        var q = (params.get('theme') || '').trim().toLowerCase();
         if (q && valid.indexOf(q) !== -1) {
           theme = q;
         } else {
-          var saved = window.localStorage.getItem('qissaah_theme');
+          var saved = (window.localStorage.getItem('qissaah_theme') || '').trim().toLowerCase();
           if (saved && valid.indexOf(saved) !== -1) theme = saved;
         }
       } catch (e) {}
@@ -307,7 +307,7 @@
 
           <a class="space-card" href="#collections" data-space-card="Bedroom" data-filter-jump="Bedroom" data-reveal style="--i: 2;">
             <figure class="space-card__media" data-slot="space-bedroom" data-alt="Serene timber panelled luxury bedroom" style="margin: 0;">
-              <img src="./assets/images/space-bedroom.jpg" width="1200" height="900" alt="Serene modernist bedroom with walnut headboard panelling and warm sunlit linen bedding" loading="lazy">
+              <img src="./assets/images/space-bedroom.jpg" width="1200" height="900" alt="Serene modernist bedroom with walnut headboard panelling and warm sunlit linen bedding">
             </figure>
             <div class="space-card__body">
               <div class="space-card__head">
@@ -320,7 +320,7 @@
 
           <a class="space-card space-card--stagger" href="#collections" data-space-card="Home Office" data-filter-jump="Lighting" data-reveal style="--i: 3;">
             <figure class="space-card__media" data-slot="space-office" data-alt="Bespoke architectural home office study" style="margin: 0;">
-              <img src="./assets/images/space-office.jpg" width="1280" height="853" alt="Architectural timber library and private study with floor to ceiling oak shelving" loading="lazy">
+              <img src="./assets/images/space-office.jpg" width="1280" height="853" alt="Architectural timber library and private study with floor to ceiling oak shelving">
             </figure>
             <div class="space-card__body">
               <div class="space-card__head">
