@@ -148,6 +148,7 @@
     if (!previewBar) return;
     previewBar.classList.toggle('is-hidden', hidden);
     previewBar.setAttribute('aria-hidden', String(hidden));
+    previewBar.inert = hidden;
     document.documentElement.dataset.previewHidden = hidden ? 'true' : 'false';
     document.documentElement.style.setProperty('--preview-bar-height', hidden ? '0px' : '42px');
     if (restorePreviewBtn) {

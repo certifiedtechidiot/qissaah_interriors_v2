@@ -2,8 +2,9 @@
  * hero: Poster (100svh edge-to-edge architectural photography behind transparent scrim header) · nav: 42px docked Concept Preview Bar + scroll-aware frosted header · footer: five-column mast with newsletter and legal bar
  * axes: multi-theme/editorial-serif/contrast-verified · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · 100% tokenized across 4 luxury themes with WCAG companion tokens and zero hardcoded colors outside tokens.css */
-/* Hallmark · waive 38ii/38iii · italic emphasis on hero title, story lead, and quote per R4/R5 prompt specification */
-/* Hallmark · waive 54/67/29 · eyebrows, tracked uppercase espresso nav/buttons, and nocturnal aged-brass hover glow per R3/R4/R5 explicit prompt requirements */
+/* Hallmark · waive 38ii · font-synthesis: none in base.css · hero Modern Living italic display emphasis requested in living design brief */
+/* Hallmark · waive 38iii · single hero selector .hero__title-italic · italic-tint accent on Modern Living headline anchors the interior living showcase */
+/* Hallmark · waive 29 · translucent scrolled header and quickview scrims · frosted glass surfaces separate floating studio navigation and furniture cards over imagery */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -26,15 +27,11 @@
   outline-color: var(--accent-on-dark);
 }
 
-/* Dark-surface & dark-filled control focus outlines (>= 3.0:1 WCAG 1.4.11) */
+/* Dark-surface focus outlines (>= 3.0:1 WCAG 1.4.11) */
 .hero :focus-visible,
 .story-section :focus-visible,
 .site-footer :focus-visible,
-.themes-pill:focus-visible,
-.site-header:not(.is-scrolled):not(.is-menu-open) :focus-visible,
-.site-header.is-scrolled .btn-nav-outline:focus-visible,
-.is-solid-header .btn-nav-outline:focus-visible,
-[data-theme="midnight"] .filter-pill[aria-pressed="true"]:focus-visible {
+body:not(.is-solid-header) .site-header:not(.is-scrolled):not(.is-menu-open):not(.is-solid-header) :focus-visible {
   outline-color: var(--accent-on-dark);
 }
 
@@ -98,7 +95,7 @@
 .theme-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-xs);
   height: 28px;
   padding: 0 11px;
   border: 1px solid transparent;
@@ -196,7 +193,7 @@
   align-items: center;
   gap: 6px;
   min-height: 40px;
-  padding: 0 16px;
+  padding: 0 var(--space-md);
   border: 1px solid var(--border-on-dark);
   border-radius: var(--radius-btn);
   background-color: var(--bg-band-dark);
@@ -214,6 +211,12 @@
   background-color: var(--accent-hover);
   border-color: var(--accent-hover);
   color: var(--text-on-accent-hover);
+}
+
+.themes-pill:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--bg-canvas), var(--shadow-floating-pill);
 }
 
 .themes-pill:active {
@@ -996,7 +999,7 @@ html[data-modal-open="true"] .themes-pill {
   left: var(--space-lg);
   bottom: var(--space-lg);
   z-index: 2;
-  padding: 6px 12px;
+  padding: 6px var(--space-sm);
   background-color: var(--caption-bg);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -1093,7 +1096,7 @@ html[data-modal-open="true"] .themes-pill {
    ========================================================================== */
 .spaces-section {
   padding-top: var(--section-gap);
-  padding-bottom: calc(var(--section-gap) + 24px);
+  padding-bottom: calc(var(--section-gap) + var(--space-lg));
   background-color: var(--bg-canvas);
   transition: var(--morph-transition);
 }
@@ -1112,7 +1115,7 @@ html[data-modal-open="true"] .themes-pill {
 }
 
 .space-card--stagger {
-  margin-top: 24px;
+  margin-top: var(--space-lg);
 }
 
 .space-card__media {
@@ -1159,12 +1162,16 @@ html[data-modal-open="true"] .themes-pill {
 .space-card__arrow {
   color: var(--accent-text);
   font-size: var(--text-md);
-  opacity: 0;
-  transform: translateX(-8px);
   transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
 }
 
-.space-card:hover .space-card__arrow {
+.js .space-card__arrow {
+  opacity: 0;
+  transform: translateX(-8px);
+}
+
+.js .space-card:hover .space-card__arrow,
+.js .space-card:focus-visible .space-card__arrow {
   opacity: 1;
   transform: translateX(0);
 }
@@ -1282,7 +1289,7 @@ html[data-modal-open="true"] .themes-pill {
    Section 6: Monumental Editorial Quote Band
    ========================================================================== */
 .tagline-section {
-  padding: 120px 24px;
+  padding: 120px var(--space-lg);
   background-color: var(--bg-canvas);
   transition: var(--morph-transition);
 }
@@ -1393,7 +1400,7 @@ html[data-modal-open="true"] .themes-pill {
 }
 
 [data-theme="midnight"] .filter-pill {
-  padding: 8px 18px;
+  padding: var(--space-xs) 18px;
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-filter);
 }
@@ -1463,8 +1470,6 @@ html[data-modal-open="true"] .themes-pill {
   text-transform: uppercase;
   text-align: center;
   cursor: pointer;
-  opacity: 0;
-  transform: translateY(8px);
   transition:
     opacity var(--dur-short) var(--ease-out),
     transform var(--dur-short) var(--ease-out),
@@ -1473,8 +1478,13 @@ html[data-modal-open="true"] .themes-pill {
     border-color var(--dur-micro) var(--ease-out);
 }
 
-.product-card:hover .product-card__quickview,
-.product-card:focus-within .product-card__quickview {
+.js .product-card__quickview {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.js .product-card:hover .product-card__quickview,
+.js .product-card:focus-within .product-card__quickview {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1482,6 +1492,15 @@ html[data-modal-open="true"] .themes-pill {
 .product-card__quickview:hover {
   background-color: var(--quickview-hover-bg);
   color: var(--quickview-hover-text);
+}
+
+.product-card__quickview:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: -4px;
+}
+
+.product-card__quickview:hover:focus-visible {
+  outline-color: var(--quickview-hover-text);
 }
 
 .product-card__body {
@@ -1525,7 +1544,7 @@ html[data-modal-open="true"] .themes-pill {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 80px max(48px, calc((100vw - var(--container)) / 2 + var(--gutter)));
+  padding: var(--space-5xl) max(var(--space-3xl), calc((100vw - var(--container)) / 2 + var(--gutter)));
 }
 
 .palette-title {
@@ -1608,7 +1627,7 @@ html[data-modal-open="true"] .themes-pill {
   color: var(--text-on-dark);
   border-top: 1px solid var(--story-band-border);
   padding-top: var(--space-5xl);
-  padding-bottom: var(--space-2xl);
+  padding-bottom: calc(var(--space-5xl) + var(--space-2xs));
   transition: var(--morph-transition);
 }
 
@@ -1751,6 +1770,14 @@ html[data-modal-open="true"] .themes-pill {
 .newsletter-submit:hover {
   background-color: var(--accent-hover);
   color: var(--text-on-accent-hover);
+}
+
+.newsletter-submit svg {
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+.newsletter-submit:hover svg {
+  transform: translateX(4px);
 }
 
 .newsletter-submit:active {
@@ -2104,7 +2131,7 @@ html[data-modal-open="true"] .themes-pill {
 
 /* Touch Devices & Small Viewports: Always reveal Quick View CTA */
 @media (hover: none), (max-width: 768px) {
-  .product-card__quickview {
+  .js .product-card__quickview {
     opacity: 1;
     transform: translateY(0);
   }
@@ -2181,7 +2208,7 @@ html[data-modal-open="true"] .themes-pill {
   /* R3 Mobile Concept Preview Bar: hide label, horizontal scroll buttons, compact pinned X */
   .preview-bar__inner {
     padding-inline: 10px;
-    gap: 4px;
+    gap: var(--space-2xs);
   }
   .preview-bar__label {
     display: none;
@@ -2200,10 +2227,10 @@ html[data-modal-open="true"] .themes-pill {
   .theme-btn {
     padding: 0 6px;
     font-size: 10.5px;
-    gap: 4px;
+    gap: var(--space-2xs);
   }
   .preview-bar__hide {
-    padding: 0 8px;
+    padding: 0 var(--space-xs);
   }
   .preview-bar__hide-label {
     display: none;
@@ -2266,7 +2293,7 @@ html[data-modal-open="true"] .themes-pill {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
-    gap: 16px;
+    gap: var(--space-md);
     padding-bottom: var(--space-xs);
     scrollbar-width: none;
   }
@@ -2281,12 +2308,12 @@ html[data-modal-open="true"] .themes-pill {
   /* 2-Column Product Grid on mobile */
   .products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    gap: var(--space-md);
   }
   .product-card__body {
     flex-direction: column;
     align-items: flex-start;
-    gap: 4px;
+    gap: var(--space-2xs);
     padding-top: var(--space-sm);
   }
   .product-card__title {
@@ -2297,10 +2324,7 @@ html[data-modal-open="true"] .themes-pill {
     font-size: 0.8125rem;
   }
 
-  /* 2-Column Mobile Footer Nav + bottom clearance for floating Themes pill */
-  .site-footer {
-    padding-bottom: 84px;
-  }
+  /* 2-Column Mobile Footer Nav (inherits desktop 84px bottom clearance for floating Themes pill) */
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-xl) var(--space-lg);
