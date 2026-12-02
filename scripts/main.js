@@ -1,4 +1,4 @@
-/* Qissaah Interior v2 interactive studio UI & 4-Theme Switcher */
+/* Golden Furnitures v2 interactive studio UI & 4-Theme Switcher */
 (() => {
   'use strict';
 
@@ -77,7 +77,7 @@
   const CHAPTERS = {
     design: {
       lead: 'More Than Furniture, A Way of Living',
-      body: 'Qissaah Interior was founded on a simple conviction that well designed spaces bring calm, warmth, and connection to everyday life. We collaborate with skilled artisans and architects to craft quiet heirloom pieces.',
+      body: 'Golden Furnitures was founded on a simple conviction that well designed spaces bring calm, warmth, and connection to everyday life. We collaborate with skilled artisans and architects to craft quiet heirloom pieces.',
       img: './assets/images/story-lounge.jpg',
       alt: 'Quiet architectural reading lounge with cream linen daybed and travertine side table beside forest windows'
     },
@@ -275,7 +275,8 @@
 
   function toggleMobileMenu(force) {
     if (!menuBtn || !mobileDrawer) return;
-    const open = typeof force === 'boolean' ? force : menuBtn.getAttribute('aria-expanded') !== 'true';
+    const wasOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+    const open = typeof force === 'boolean' ? force : !wasOpen;
     menuBtn.setAttribute('aria-expanded', String(open));
     document.documentElement.dataset.drawerOpen = String(open);
     if (siteHeader) siteHeader.classList.toggle('is-menu-open', open);
@@ -283,7 +284,10 @@
       mobileDrawer.hidden = false;
       requestAnimationFrame(() => mobileDrawer.classList.add('is-open'));
     } else {
+      const active = document.activeElement;
+      const shouldRestoreFocus = wasOpen && (!active || mobileDrawer.contains(active) || active === menuBtn);
       mobileDrawer.classList.remove('is-open');
+      if (shouldRestoreFocus) menuBtn.focus();
       setTimeout(() => {
         if (menuBtn.getAttribute('aria-expanded') !== 'true') mobileDrawer.hidden = true;
       }, 320);
@@ -347,25 +351,44 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      const hadOpenModal = allModals.some((m) => !m.hidden);
       closeAllModals();
-      toggleMobileMenu(false);
+      if (!hadOpenModal) toggleMobileMenu(false);
+      else if (menuBtn && menuBtn.getAttribute('aria-expanded') === 'true') toggleMobileMenu(false);
       return;
     }
     if (e.key === 'Tab') {
       const activeModal = allModals.find((m) => !m.hidden);
-      if (!activeModal) return;
-      const focusables = getModalFocusables(activeModal);
-      if (!focusables.length) return;
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-      if (e.shiftKey) {
-        if (document.activeElement === first || !activeModal.contains(document.activeElement)) {
+      if (activeModal) {
+        const focusables = getModalFocusables(activeModal);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !activeModal.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (document.activeElement === last || !activeModal.contains(document.activeElement)) {
           e.preventDefault();
-          last.focus();
+          first.focus();
         }
-      } else if (document.activeElement === last || !activeModal.contains(document.activeElement)) {
-        e.preventDefault();
-        first.focus();
+        return;
+      }
+      if (menuBtn && menuBtn.getAttribute('aria-expanded') === 'true' && mobileDrawer && !mobileDrawer.hidden) {
+        const drawerFocusables = getModalFocusables(mobileDrawer);
+        if (!drawerFocusables.length) return;
+        const first = drawerFocusables[0];
+        const last = drawerFocusables[drawerFocusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !mobileDrawer.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (document.activeElement === last || !mobileDrawer.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     }
   });
@@ -646,16 +669,16 @@
 
   const INFO_COPY = {
     philosophy: {
-      title: 'The Qissaah Interior Philosophy',
+      title: 'The Golden Furnitures Philosophy',
       paragraphs: [
-        'We approach architecture and furniture as a single continuous conversation. Rather than filling rooms with passing decoration, Qissaah Interior builds grounded spaces around daylight, acoustic softness, and honest timber joinery.',
+        'We approach architecture and furniture as a single continuous conversation. Rather than filling rooms with passing decoration, Golden Furnitures builds grounded spaces around daylight, acoustic softness, and honest timber joinery.',
         'Every custom commission begins with material samples placed in the actual orientation of your room before milling begins.'
       ]
     },
     privacy: {
       title: 'Privacy Policy',
       paragraphs: [
-        'Consultation inquiries and material requests submitted to Qissaah Interior are used strictly to prepare residential design proposals and studio scheduling.',
+        'Consultation inquiries and material requests submitted to Golden Furnitures are used strictly to prepare residential design proposals and studio scheduling.',
         'We do not sell or distribute client contact records or architectural floorplans to outside marketing brokers.'
       ]
     },
