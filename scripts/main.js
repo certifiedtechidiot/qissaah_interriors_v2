@@ -157,6 +157,7 @@
   }
 
   applyTheme(resolveInitialTheme(), { persist: true, updateUrl: false });
+  setPreviewBarHidden(true);
 
   themeButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -165,17 +166,17 @@
   });
 
   if (hidePreviewBtn) {
-    hidePreviewBtn.addEventListener('click', () => {
+    hidePreviewBtn.addEventListener('click', (e) => {
       setPreviewBarHidden(true);
-      if (restorePreviewBtn) restorePreviewBtn.focus();
+      if (restorePreviewBtn && e.detail === 0) restorePreviewBtn.focus();
     });
   }
 
   if (restorePreviewBtn) {
-    restorePreviewBtn.addEventListener('click', () => {
+    restorePreviewBtn.addEventListener('click', (e) => {
       setPreviewBarHidden(false);
       const activeBtn = themeButtons.find((b) => b.getAttribute('aria-pressed') === 'true') || themeButtons[0];
-      if (activeBtn) activeBtn.focus();
+      if (activeBtn && e.detail === 0) activeBtn.focus();
     });
   }
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="cypress">
+<html lang="en" data-theme="cypress" data-preview-hidden="true">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -36,8 +36,8 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- Top Concept Preview Bar -->
-  <div class="preview-bar" id="theme-preview-bar" role="region" aria-label="Theme concept preview">
+  <!-- Top Concept Preview Bar (hidden by default on first look; toggled via floating Themes button) -->
+  <div class="preview-bar is-hidden" id="theme-preview-bar" role="region" aria-label="Theme concept preview" aria-hidden="true" inert>
     <div class="preview-bar__inner">
       <span class="preview-bar__label">Theme Preview</span>
 
@@ -86,7 +86,7 @@
     </div>
   </div>
 
-  <button class="themes-pill" type="button" id="restore-preview-btn" aria-label="Show theme preview bar" hidden>Themes ✦</button>
+  <button class="themes-pill" type="button" id="restore-preview-btn" aria-label="Show theme preview bar">Themes ✦</button>
 
   <header class="site-header" id="site-header">
     <nav class="container nav-bar" aria-label="Primary navigation">
